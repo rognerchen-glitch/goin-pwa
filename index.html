@@ -884,7 +884,7 @@ parent.postMessage({kind:&#x27;site-audit-ready&#x27;},&#x27;*&#x27;);
 </div></section>
 <div class="foot">工安一路通 V1 系統骨架｜正式部署前需建立共用主檔與專案資料庫。</div></main></div>
 </div>
-<script src="demo.js?v=011"></script><script>
+<script src="demo.js?v=012"></script><script>
 const AUTH_BOOTSTRAP = {};
 
 let SCOPE_CACHE={},SCOPE_IDS={},SCOPE_ACTION={},SCOPE_EPOCH=0;
@@ -895,7 +895,7 @@ let boot;async function init(prefetchedBootstrap){
   document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));const startup=boot.startup;await refresh(undefined,true,startup?.projectId===project.value&&startup?.workAreaId===workarea.value?startup.workspace:null);
 }
 function fillProjectContext(){const old=project.value;fill(project,boot.projects.filter(x=>x.orgId===org.value));if(boot.projects.some(x=>x.id===old&&(x.orgId===org.value)))project.value=old;fillWorkAreaContext();}
-function fillWorkAreaContext(){const old=workarea.value;const areas=boot.workAreas.filter(x=>x.projectId===project.value);fill(workarea,areas);if(old==='__ALL__'||areas.some(x=>x.id===old))workarea.value=old;}
+function fillWorkAreaContext(){const old=workarea.value;const areas=boot.workAreas.filter(x=>x.projectId===project.value);fill(workarea,[...areas,{id:"__ALL__",name:"整體工程"}]);if(old==='__ALL__'||areas.some(x=>x.id===old))workarea.value=old;}
 function fill(el,arr){el.innerHTML=arr.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}
 let PEOPLE_CACHE=[],peopleLoadSequence=0;
 async function loadPeopleList(){
@@ -2933,8 +2933,8 @@ installScopeForm('openAuditImprovement','siteAuditWorkspace',null,g=>scopeUseFla
 installScopeForm('openPersonForm','listPeople',null,null);
 
 async function demoStart(){await init();qe('authPanel').hidden=true;qe('appRoot').hidden=false;go('home');}
-document.getElementById('authPanel').innerHTML='<div class="panel" style="max-width:460px;margin:40px auto"><h1>工安一路通 B 版</h1><p>V0.1.1｜獨立本機測試，請勿輸入真實個資</p><button class="btn primary" id="demoLogin">進入測試控制台</button></div>';
+document.getElementById('authPanel').innerHTML='<div class="panel" style="max-width:460px;margin:40px auto"><h1>工安一路通 B 版</h1><p>V0.1.2｜獨立本機測試，請勿輸入真實個資</p><button class="btn primary" id="demoLogin">進入測試控制台</button></div>';
 qe('demoLogin').onclick=()=>demoStart().catch(e=>alert(e.message));
-const banner=document.createElement('div');banner.style.cssText='background:#fff1d6;color:#78350f;padding:8px;text-align:center;font-size:13px';banner.textContent='B V0.1.1｜模擬資料・非正式系統';qe('appRoot').prepend(banner);
+const banner=document.createElement('div');banner.style.cssText='background:#fff1d6;color:#78350f;padding:8px;text-align:center;font-size:13px';banner.textContent='B V0.1.2｜模擬資料・非正式系統';qe('appRoot').prepend(banner);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 </script></body></html>
