@@ -325,6 +325,8 @@ button[data-button-tone]:hover:enabled{filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){#home .card[data-home-module]{transition:none}#home .card[data-home-module]:hover{transform:none}}
 .entry-qualification-warning{color:#8a4b08;background:#fff3d6;border:1px solid #e0b967;border-radius:6px;padding:8px;font-weight:700}
 #accessNotice.overall-scope-note{font-size:12px;color:var(--bad);line-height:1.5}
+
+:root{color-scheme:light}@media(max-width:600px){.topbar .brand{white-space:normal;overflow-wrap:anywhere;font-size:15px}.topbar #version{font-size:11px}.topbar{gap:4px}}
 </style></head><body>
 <section id="authPanel" class="auth-screen">
 <div class="auth-card"><div class="auth-mark">🏗️</div><h1>工安一路通</h1><p class="auth-subtitle">管理端登入</p>
@@ -882,7 +884,7 @@ parent.postMessage({kind:&#x27;site-audit-ready&#x27;},&#x27;*&#x27;);
 </div></section>
 <div class="foot">工安一路通 V1 系統骨架｜正式部署前需建立共用主檔與專案資料庫。</div></main></div>
 </div>
-<script src="demo.js"></script><script>
+<script src="demo.js?v=011"></script><script>
 const AUTH_BOOTSTRAP = {};
 
 let SCOPE_CACHE={},SCOPE_IDS={},SCOPE_ACTION={},SCOPE_EPOCH=0;
@@ -2931,8 +2933,8 @@ installScopeForm('openAuditImprovement','siteAuditWorkspace',null,g=>scopeUseFla
 installScopeForm('openPersonForm','listPeople',null,null);
 
 async function demoStart(){await init();qe('authPanel').hidden=true;qe('appRoot').hidden=false;go('home');}
-document.getElementById('authPanel').innerHTML='<div class="panel" style="max-width:460px;margin:40px auto"><h1>工安一路通 B 版</h1><p>V0.1.0｜獨立本機測試，請勿輸入真實個資</p><button class="btn primary" id="demoLogin">進入測試控制台</button></div>';
+document.getElementById('authPanel').innerHTML='<div class="panel" style="max-width:460px;margin:40px auto"><h1>工安一路通 B 版</h1><p>V0.1.1｜獨立本機測試，請勿輸入真實個資</p><button class="btn primary" id="demoLogin">進入測試控制台</button></div>';
 qe('demoLogin').onclick=()=>demoStart().catch(e=>alert(e.message));
-const banner=document.createElement('div');banner.style.cssText='background:#fff1d6;color:#78350f;padding:8px;text-align:center;font-size:13px';banner.textContent='B V0.1.0｜模擬資料・非正式系統';qe('appRoot').prepend(banner);
+const banner=document.createElement('div');banner.style.cssText='background:#fff1d6;color:#78350f;padding:8px;text-align:center;font-size:13px';banner.textContent='B V0.1.1｜模擬資料・非正式系統';qe('appRoot').prepend(banner);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 </script></body></html>
