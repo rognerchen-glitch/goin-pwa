@@ -884,7 +884,7 @@ parent.postMessage({kind:&#x27;site-audit-ready&#x27;},&#x27;*&#x27;);
 </div></section>
 <div class="foot">工安一路通 V1 系統骨架｜正式部署前需建立共用主檔與專案資料庫。</div></main></div>
 </div>
-<script src="demo.js?v=012"></script><script>
+<script src="demo.js?v=013"></script><script>
 const AUTH_BOOTSTRAP = {};
 
 let SCOPE_CACHE={},SCOPE_IDS={},SCOPE_ACTION={},SCOPE_EPOCH=0;
@@ -2933,8 +2933,15 @@ installScopeForm('openAuditImprovement','siteAuditWorkspace',null,g=>scopeUseFla
 installScopeForm('openPersonForm','listPeople',null,null);
 
 async function demoStart(){await init();qe('authPanel').hidden=true;qe('appRoot').hidden=false;go('home');}
-document.getElementById('authPanel').innerHTML='<div class="panel" style="max-width:460px;margin:40px auto"><h1>工安一路通 B 版</h1><p>V0.1.2｜獨立本機測試，請勿輸入真實個資</p><button class="btn primary" id="demoLogin">進入測試控制台</button></div>';
+document.getElementById('authPanel').innerHTML=`<div class="auth-card"><h1>工安一路通 B 版</h1><p>V0.1.3｜Google 登入介面測試</p><div class="notice">尚未接通中央 API，請勿輸入真實個資。Google 登入不代表取得系統權限。</div><div id="bGoogleButton"></div><p id="bGoogleStatus" role="status">正在載入 Google 登入服務…</p><button class="btn" id="bGoogleLogout" hidden>清除登入測試狀態</button><hr><button class="btn primary" id="demoLogin">進入本機測試控制台（模擬資料）</button></div>`;
 qe('demoLogin').onclick=()=>demoStart().catch(e=>alert(e.message));
-const banner=document.createElement('div');banner.style.cssText='background:#fff1d6;color:#78350f;padding:8px;text-align:center;font-size:13px';banner.textContent='B V0.1.2｜模擬資料・非正式系統';qe('appRoot').prepend(banner);
+// GIS credential callback only; no token decoding, persistence, or authorization.
+const bGoogleClientId='1098205745095-feautbfuhi0p4e84j6f44vcu5bcvvkgn.apps.googleusercontent.com';
+function bGoogleReset(){qe('bGoogleStatus').textContent='尚未登入；中央權限未驗證。';qe('bGoogleLogout').hidden=true;window.google?.accounts?.id?.disableAutoSelect();}
+qe('bGoogleLogout').onclick=bGoogleReset;
+const gis=document.createElement('script');gis.src='https://accounts.google.com/gsi/client';gis.async=true;
+gis.onload=()=>{try{google.accounts.id.initialize({client_id:bGoogleClientId,auto_select:false,callback:response=>{if(typeof response?.credential!=='string'||!response.credential){qe('bGoogleStatus').textContent='未收到 Google 登入憑證。';return;}qe('bGoogleStatus').textContent='已收到 Google 登入憑證（僅前端測試）；尚未經中央 API 驗證，未取得系統權限。';qe('bGoogleLogout').hidden=false;}});google.accounts.id.renderButton(qe('bGoogleButton'),{theme:'outline',size:'large',text:'signin_with',locale:'zh_TW'});bGoogleReset();}catch(e){qe('bGoogleStatus').textContent='Google 登入初始化失敗，請確認網路及 OAuth 設定。';}};
+gis.onerror=()=>{qe('bGoogleStatus').textContent='Google 登入服務載入失敗；仍可使用本機測試。';};document.head.append(gis);
+const banner=document.createElement('div');banner.style.cssText='background:#fff1d6;color:#78350f;padding:8px;text-align:center;font-size:13px';banner.textContent='B V0.1.3｜模擬資料・非正式系統';qe('appRoot').prepend(banner);const back=document.createElement('button');back.className='btn';back.textContent='返回登入測試';back.onclick=()=>location.reload();banner.append(' ',back);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 </script></body></html>
